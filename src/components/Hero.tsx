@@ -234,7 +234,7 @@ export default function Hero() {
               },
             },
           }}>
-          {stats.map((stat) => (
+          {stats.map((stat, idx) => (
             <motion.div
               key={stat.label}
               variants={{
@@ -266,7 +266,7 @@ export default function Hero() {
               }
               className="glass rounded-2xl p-5">
               <div className="font-display text-3xl font-semibold">
-                <CountUp value={stat.value} suffix={stat.suffix} duration={5000} />
+                <CountUp value={stat.value} suffix={stat.suffix} duration={5000} delay={idx * 1500} />
               </div>
               <div className="mt-1 text-xs text-muted-foreground">{stat.label}</div>
             </motion.div>
