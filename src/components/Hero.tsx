@@ -1,7 +1,6 @@
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { CountUp } from '@/components/ui/count-up.tsx';
-import { Link } from '@tanstack/react-router';
+import CountUp from '@/components/ui/count-up.tsx';
 
 const stats = [
   { value: 6, label: 'years building', suffix: '+' },
@@ -10,7 +9,7 @@ const stats = [
   { value: 99, label: 'ideas pending', suffix: '+' },
 ];
 
-export function Hero() {
+export default function Hero() {
   const shouldReduceMotion = useReducedMotion();
 
   const fadeUp = {
@@ -77,9 +76,9 @@ export function Hero() {
               shouldReduceMotion
                 ? undefined
                 : {
-                    scale: [1, 1.45, 1],
-                    opacity: [1, 0.75, 1],
-                  }
+                  scale: [1, 1.45, 1],
+                  opacity: [1, 0.75, 1],
+                }
             }
             transition={{
               duration: 2,
@@ -210,9 +209,9 @@ export function Hero() {
               shouldReduceMotion
                 ? undefined
                 : {
-                    y: -3,
-                    scale: 1.015,
-                  }
+                  y: -3,
+                  scale: 1.015,
+                }
             }
             whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
             className="group inline-flex items-center justify-between gap-4 rounded-2xl border border-border bg-card px-5 py-4 text-sm transition-all hover:border-accent hover:bg-accent hover:text-accent-foreground">
@@ -229,7 +228,6 @@ export function Hero() {
             hidden: {},
             visible: {
               transition: {
-                staggerChildren: 0.09,
                 delayChildren: 1.15,
               },
             },
@@ -259,10 +257,10 @@ export function Hero() {
                 shouldReduceMotion
                   ? undefined
                   : {
-                      y: -4,
-                      borderColor: 'var(--accent)',
-                      color: 'var(--accent)',
-                    }
+                    y: -4,
+                    borderColor: 'var(--accent)',
+                    color: 'var(--accent)',
+                  }
               }
               className="glass rounded-2xl p-5">
               <div className="font-display text-3xl font-semibold">

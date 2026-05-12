@@ -1,9 +1,8 @@
 import { ArrowUpRight } from 'lucide-react';
-import { Link } from '@tanstack/react-router';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
 import { Reveal } from '@/components/ui/reveal';
 import * as React from 'react';
-import TitleComponent from '@/components/ui/title.tsx';
+import TitleComponent from '@/components/ui/title';
 
 const PROJECTS = [
   {
@@ -44,7 +43,7 @@ const PROJECTS = [
   },
 ];
 
-export function Projects() {
+export default function Projects() {
   const shouldReduceMotion = useReducedMotion();
 
   const mouseX = useMotionValue(-999);
@@ -83,7 +82,8 @@ export function Projects() {
       id="projects"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative overflow-hidden px-6 py-24 md:px-10 md:py-32">
+      className="relative overflow-hidden px-6 py-24 md:px-10 md:py-32"
+    >
       {!shouldReduceMotion && (
         <motion.div
           aria-hidden
@@ -107,7 +107,9 @@ export function Projects() {
             </h2>
           </div>
 
-          <div className="text-sm text-muted-foreground">my {PROJECTS.length} recent projects</div>
+          <div className="text-sm text-muted-foreground">
+            my {PROJECTS.length} recent projects
+          </div>
         </Reveal>
 
         <div className="relative z-10 grid gap-5 md:grid-cols-2">
@@ -122,7 +124,8 @@ export function Projects() {
                 delay: index * 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="group relative flex h-full flex-col rounded-3xl border border-border bg-card/85 p-8 transition-all hover:border-accent/40 hover:bg-card/80 md:p-10">
+              className="group relative flex h-full flex-col rounded-3xl border border-border bg-card/85 p-8 transition-all hover:border-accent/40 hover:bg-card/80 md:p-10"
+            >
               <div className="pointer-events-none absolute -inset-px rounded-3xl bg-gradient-to-br from-accent/20 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
 
               <div className="relative flex h-full flex-col">
@@ -132,11 +135,11 @@ export function Projects() {
                   </span>
 
                   {p.link && (
-                    <Link to={p.link} target="_blank">
+                    <a href={p.link} target="_blank" rel="noreferrer">
                       <span className="flex size-10 items-center justify-center rounded-full bg-secondary transition group-hover:bg-accent group-hover:text-accent-foreground">
                         <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </span>
-                    </Link>
+                    </a>
                   )}
                 </div>
 
@@ -144,7 +147,9 @@ export function Projects() {
                   {p.title}
                 </h3>
 
-                <p className="text-base leading-relaxed text-muted-foreground">{p.description}</p>
+                <p className="text-base leading-relaxed text-muted-foreground">
+                  {p.description}
+                </p>
 
                 <div className="mt-auto flex flex-wrap gap-2 pt-8">
                   {p.isFinished ? (
@@ -160,7 +165,8 @@ export function Projects() {
                   {p.badges.map((b) => (
                     <span
                       key={b}
-                      className="rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground">
+                      className="rounded-full bg-secondary px-3 py-1 text-xs text-secondary-foreground"
+                    >
                       {b}
                     </span>
                   ))}

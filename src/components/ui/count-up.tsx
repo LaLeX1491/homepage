@@ -7,12 +7,7 @@ type CountUpProps = {
   prefix?: string;
 };
 
-export function CountUp({
-                          value,
-                          duration = 800,
-                          suffix = '',
-                          prefix = '',
-                        }: CountUpProps) {
+export default function CountUp({ value, duration = 800, suffix = '', prefix = '', }: CountUpProps) {
   const [display, setDisplay] = useState(0);
 
   useEffect(() => {

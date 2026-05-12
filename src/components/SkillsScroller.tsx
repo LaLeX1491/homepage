@@ -29,7 +29,7 @@ import {
 } from 'react-icons/si';
 import { FaJava } from 'react-icons/fa';
 import * as React from 'react';
-import { SiCoolify, SiPaperMc } from '@/components/ui/SiCoolify.tsx';
+import { SiCoolify, SiPaperMc } from '@/components/ui/icons.tsx';
 import { Reveal } from '@/components/ui/reveal.tsx';
 import { motion } from 'motion/react';
 import { PauseIcon, PlayIcon } from 'lucide-react';
@@ -107,7 +107,7 @@ type SkillsScrollerProps = {
   durationSeconds?: number;
 };
 
-export function SkillsScroller({ durationSeconds = 45 }: SkillsScrollerProps) {
+export default function SkillsScroller({ durationSeconds = 45 }: SkillsScrollerProps) {
   const [activeSectionTitle, setActiveSectionTitle] = React.useState(SKILL_SECTIONS[0].title);
   const [isPaused, setIsPaused] = React.useState(false);
 

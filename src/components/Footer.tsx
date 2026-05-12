@@ -28,6 +28,13 @@ export function Marquee() {
 }
 
 export function Footer() {
+  const socials = [
+    {label: "GitHub", icon: SiGithub, link: "https://github.com/lalex1491"},
+    {label: "Linkedin", icon: FaLinkedin, link: "https://www.linkedin.com/in/max-schr%C3%B6der-367382409/"},
+    {label: "Twitter", icon: SiX, link: "https://x.com/lalex1491"},
+    {label: "Discord", icon: SiDiscord, link: "https://discord.com/users/698037573376802836"}
+  ]
+
   return (
     <footer className="px-6 md:px-10 py-16 pt-32 border-t-1 max-w-7xl mx-auto">
       <div className="rounded-3xl bg-card border border-border p-10 md:p-16 ambient">
@@ -43,32 +50,16 @@ export function Footer() {
           <span>© 2026 — Built with care.</span>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a
-              href="https://github.com/lalex1491"
-              className="flex items-center gap-2 transition hover:text-foreground">
-              <SiGithub />
-              GitHub
-            </a>
+            {socials.map((social) => {
+              const Icon = social.icon;
 
-            <a
-              href="https://www.linkedin.com/in/max-schr%C3%B6der-367382409/"
-              className="flex items-center gap-2 transition hover:text-foreground">
-              <FaLinkedin />
-              LinkedIn
-            </a>
-
-            <a
-              href="https://x.com/lalex1491"
-              className="flex items-center gap-2 transition hover:text-foreground">
-              <SiX />
-              Twitter
-            </a>
-            <a
-              href="https://discord.com/users/698037573376802836"
-              className="flex items-center gap-2 transition hover:text-foreground">
-              <SiDiscord />
-              Discord
-            </a>
+              return (
+                <a href={social.link} className="flex items-center sm:gap-1 hover:text-foreground transition-all dur">
+                  <Icon />
+                  <span className="max-sm:hidden">{social.label}</span>
+                </a>
+              )
+            })}
           </div>
         </div>
       </div>

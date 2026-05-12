@@ -1,0 +1,32 @@
+---
+import Hero from '@/components/Hero';
+import SkillsScroller from '@/components/SkillsScroller';
+import AboutMe from '@/components/AboutMe';
+import Projects from 'src/components/Projects.tsx';
+import { Marquee, Footer } from '@/components/Footer';
+import "@/index.css"
+
+const title = 'Studio — Editorial Web Development';
+const description =
+  'An independent practice for quiet, well-typeset interfaces. Selected work, skills, and contact.';
+---
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content={description} />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+</head>
+
+<body>
+<main>
+  <Hero client:load />
+  <SkillsScroller client:visible />
+  <AboutMe client:visible />
+  <Marquee />
+  <Projects client:visible />
+  <Footer />
+</main>
+</body>
+</html>

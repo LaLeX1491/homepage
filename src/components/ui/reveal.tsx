@@ -8,7 +8,7 @@ type RevealProps = PropsWithChildren<{
   once?: boolean;
 }>;
 
-export function Reveal({ children, className, delay = 0, y = 32, once = true }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 32, once = false }: RevealProps) {
   const shouldReduceMotion = useReducedMotion();
 
   if (shouldReduceMotion) {
@@ -25,7 +25,8 @@ export function Reveal({ children, className, delay = 0, y = 32, once = true }: 
         duration: 0.7,
         delay,
         ease: [0.16, 1, 0.3, 1],
-      }}>
+      }}
+    >
       {children}
     </motion.div>
   );

@@ -4,7 +4,7 @@ import Typewriter from 'typewriter-effect';
 import TitleComponent from '@/components/ui/title.tsx';
 import * as React from 'react';
 
-export function AboutMe() {
+export default function AboutMe() {
   return (
     <section id="about" className="px-6 py-24 md:px-10 md:py-32">
       <div className="mx-auto max-w-7xl">
@@ -17,7 +17,7 @@ export function AboutMe() {
             <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-accent/30 to-transparent blur-2xl" />
 
             <img
-              src={portrait}
+              src={portrait.src}
               alt="Portrait"
               width={896}
               height={1152}
